@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 230" role="img" aria-labelledby="title desc">
+<title id="title">Damak Color Tiles</title><desc id="desc">A colorful, bold Damak wordmark with each letter on a distinct outlined color tile.</desc>
+<g stroke="#15233e" stroke-width="6" stroke-linejoin="round">
+<rect x="30" y="48" width="142" height="134" rx="24" fill="#e31b23"/><rect x="190" y="48" width="142" height="134" rx="24" fill="#ffd52e"/><rect x="350" y="48" width="142" height="134" rx="24" fill="#1671ce"/><rect x="510" y="48" width="142" height="134" rx="24" fill="#31a85b"/><rect x="670" y="48" width="142" height="134" rx="24" fill="#f04b8b"/>
+</g>
+<g font-family="Arial Rounded MT Bold, Trebuchet MS, Arial, sans-serif" font-size="94" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#fff" stroke="#15233e" stroke-width="3" paint-order="stroke fill">
+<text x="101" y="116">D</text><text x="261" y="116">A</text><text x="421" y="116">M</text><text x="581" y="116">A</text><text x="741" y="116">K</text>
+</g>
+<g fill="#fff"><circle cx="65" cy="64" r="7"/><circle cx="225" cy="64" r="7"/><circle cx="385" cy="64" r="7"/><circle cx="545" cy="64" r="7"/><circle cx="705" cy="64" r="7"/></g>
+</svg>
