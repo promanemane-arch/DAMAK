@@ -25,17 +25,21 @@
     })(window, document, 'https://sc-static.net/scevent.min.js');
 
     window.snaptr('init', pixelId);
-    track('PAGE_VIEW');
+    if (!isSuccessPage) track('PAGE_VIEW');
     if (isProductPage) {
       track('VIEW_CONTENT', { item_ids: ['cardiobeam'], item_category: 'Interactive projector', price: 79, currency: 'USD' });
       if (window.location.hash === '#addToCart') track('ADD_CART', { item_ids: ['cardiobeam'], price: 79, currency: 'USD' });
     }
     if (isSuccessPage) {
       const sessionId = new URLSearchParams(window.location.search).get('session_id');
-      const purchaseKey = sessionId && `damak-snap-purchase-${sessionId}`;
-      if (sessionId && !localStorage.getItem(purchaseKey)) {
-        track('PURCHASE', { item_ids: ['cardiobeam'], price: 79, currency: 'USD', transaction_id: sessionId });
-        localStorage.setItem(purchaseKey, 'sent');
+      const purchaseKey = sessionId ? `damak-snap-purchase-${sessionId}` : 'damak-snap-purchase-confirmation';
+      const alreadySent = sessionId ? localStorage.getItem(purchaseKey) : sessionStorage.getItem(purchaseKey);
+      if (!alreadySent) {
+        const purchase = { item_ids: ['cardiobeam'], price: 79, currency: 'USD' };
+        if (sessionId) purchase.transaction_id = sessionId;
+        track('PURCHASE', purchase);
+        if (sessionId) localStorage.setItem(purchaseKey, 'sent');
+        else sessionStorage.setItem(purchaseKey, 'sent');
       }
     }
   }
