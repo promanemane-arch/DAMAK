@@ -4,6 +4,20 @@
   const isProductPage = /product\.html$/.test(window.location.pathname);
   const isSuccessPage = /checkout-success\.html$/.test(window.location.pathname);
 
+  function productMarket() {
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    return fromUrl || localStorage.getItem('damak-product-market') || 'en-US';
+  }
+
+  function productValue() {
+    const values = {
+      'en-GB': { price: 39.90, currency: 'GBP' },
+      'sv-SE': { price: 549, currency: 'SEK' },
+      'da-DK': { price: 369, currency: 'DKK' }
+    };
+    return values[productMarket()] || { price: 79, currency: 'USD' };
+  }
+
   function track(eventName, params) {
     if (typeof window.snaptr === 'function') window.snaptr('track', eventName, params || {});
   }
@@ -27,15 +41,15 @@
     window.snaptr('init', pixelId);
     if (!isSuccessPage) track('PAGE_VIEW');
     if (isProductPage) {
-      track('VIEW_CONTENT', { item_ids: ['cardiobeam'], item_category: 'Interactive projector', price: 79, currency: 'USD' });
-      if (window.location.hash === '#addToCart') track('ADD_CART', { item_ids: ['cardiobeam'], price: 79, currency: 'USD' });
+      track('VIEW_CONTENT', { item_ids: ['cardiobeam'], item_category: 'Interactive projector', ...productValue() });
+      if (window.location.hash === '#addToCart') track('ADD_CART', { item_ids: ['cardiobeam'], ...productValue() });
     }
     if (isSuccessPage) {
       const sessionId = new URLSearchParams(window.location.search).get('session_id');
       const purchaseKey = sessionId ? `damak-snap-purchase-${sessionId}` : 'damak-snap-purchase-confirmation';
       const alreadySent = sessionId ? localStorage.getItem(purchaseKey) : sessionStorage.getItem(purchaseKey);
       if (!alreadySent) {
-        const purchase = { item_ids: ['cardiobeam'], price: 79, currency: 'USD' };
+        const purchase = { item_ids: ['cardiobeam'], ...productValue() };
         if (sessionId) purchase.transaction_id = sessionId;
         track('PURCHASE', purchase);
         if (sessionId) localStorage.setItem(purchaseKey, 'sent');
@@ -66,6 +80,9 @@
     });
   }
 
-  document.querySelectorAll('#addToCart, #stickyAdd').forEach(button => button.addEventListener('click', () => track('ADD_CART', { item_ids: ['cardiobeam'], price: 79, currency: 'USD' })));
-  document.querySelectorAll('.checkout-button').forEach(link => link.addEventListener('click', () => track('START_CHECKOUT', { item_ids: ['cardiobeam'], price: 79, currency: 'USD' })));
+  document.querySelectorAll('#addToCart, #stickyAdd').forEach(button => button.addEventListener('click', () => track('ADD_CART', { item_ids: ['cardiobeam'], ...productValue() })));
+  document.querySelectorAll('.checkout-button').forEach(link => link.addEventListener('click', () => {
+    localStorage.setItem('damak-product-market', productMarket());
+    track('START_CHECKOUT', { item_ids: ['cardiobeam'], ...productValue() });
+  }));
 })();
