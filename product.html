@@ -132,6 +132,7 @@
 @keyframes christmas-white-blink{from{opacity:.72}to{opacity:1}}
 @keyframes christmas-snow-twinkle{from{opacity:.55;transform:rotate(-12deg) scale(.9)}to{opacity:1;transform:rotate(12deg) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.promo-strip .holiday-pulse,.promo-strip .holiday-pulse::before,.promo-strip .holiday-pulse::after{animation:none!important;opacity:1!important}}
+@media(max-width:600px){.announcement .ticker-track span{font-size:.48rem!important;letter-spacing:.035em!important;line-height:1.2!important;padding-left:.7rem!important;padding-right:.7rem!important}}
 /* Remove the green glow from the Christmas offer copy */
 .promo-strip .holiday-pulse{color:#fff!important;text-shadow:none!important;animation:none!important;filter:none!important;opacity:1!important}
 .promo-strip{background:#6c0015!important;color:#fff!important;text-shadow:none!important;border:0!important;box-shadow:none!important;animation:none!important}
@@ -146,6 +147,10 @@
 .promo-strip .holiday-pulse{white-space:nowrap}
 @media(max-width:380px){.holiday-badge{padding:5px 8px!important;gap:4px!important;font-size:.61rem!important}.holiday-badge-santa,.holiday-badge-snow{width:14px!important;height:14px!important;flex-basis:14px!important}}
 
+@media(max-width:759px){
+.cart-sheet{height:92dvh!important;max-height:92dvh!important;overflow-y:auto;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.cart-sheet .checkout-button{position:fixed!important;z-index:20;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 12px);width:auto;margin:0!important}
+}
 /* Remove the oversized gap after the Mario and Sonic feature image */
 .game-launch{padding-bottom:0!important}
 main.wrap{padding-bottom:14px!important}
